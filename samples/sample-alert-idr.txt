@@ -1,0 +1,8 @@
+Rapid7 InsightIDR - HIGH severity alert
+Ticket: INC-20260705-115
+
+Alert: Multiple failed login attempts followed by anomalous login
+Account: svc-backup01
+Source IP: 91.240.118.172
+Pattern consistent with password spray targeting service accounts.
+Successful authentication observed from same source after 214 failures.

@@ -1,0 +1,4 @@
+[
+  { "source": "falcon", "vendor_rule_id": "ioa-001", "name": "Encoded PowerShell from Office parent", "techniques": ["T1059.001"], "provenance": "vendor" },
+  { "source": "insightidr", "vendor_rule_id": "leql-017", "name": "Password spray detection", "techniques": ["T1110"], "provenance": "manual" }
+]

@@ -1,0 +1,15 @@
+MDR ESCALATION - CRITICAL
+Ticket: INC-20260705-114
+Source: CrowdStrike Falcon via MDR
+
+Detection: Suspicious PowerShell execution with encoded command
+Technique: T1059.001, T1027
+Host: LNX-WKS-0442 (workstation)
+User: j.smith
+
+Details:
+outlook.exe spawned powershell.exe -nop -w hidden -enc SQBFAFgAKABOAGUAdw...
+Child process established connection to hxxps://cdn-update-check[.]com/loader.js
+Remote IP: 185.220.101.47
+Dropped file SHA256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Internal callback observed to 10.20.30.44

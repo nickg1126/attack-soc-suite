@@ -1,0 +1,21 @@
+{
+  "name": "attack-soc-suite",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "sync": "node packages/attack-core/src/sync.js",
+    "seed": "node apps/enrichment/src/checks-seed.js",
+    "import": "node packages/attack-core/src/import-detections.js",
+    "enrich": "node apps/enrichment/src/cli.js",
+    "coverage": "node packages/attack-core/src/coverage-report.js"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=22.5"
+  }
+}
