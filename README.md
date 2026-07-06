@@ -25,10 +25,21 @@ moment**. Over time this answers the question no static coverage matrix can:
 npm install                                # no deps to compile, just workspace linking
 npm run sync                               # download ATT&CK Enterprise (STIX) from MITRE
 npm run seed                               # load the investigative checks knowledge base
-npm run import -- samples/sample-rules.json  # load detection rules (export from your mapper)
+npm run import -- samples/sample-rules-realistic.json  # load a demo ruleset (see note below)
 npm run enrich -- samples/sample-alert-falcon.txt
 npm run coverage                           # gaps observed in real alerts
 ```
+
+Two rule files ship under `samples/`:
+- **`sample-rules.json`** — a 2-rule smoke test.
+- **`sample-rules-realistic.json`** — a **fictional demo ruleset** (40 rules /
+  44 techniques covered) modeled on what a reasonably mature Falcon +
+  InsightIDR deployment actually detects — encoded PowerShell, LSASS access,
+  ransomware behavior, password spray, Kerberoasting, log clearing, and so
+  on. It's fictional data for demoing the tool, not a real environment's
+  posture — deliberately incomplete, the same way a real SOC's coverage is,
+  so `npm run coverage` has genuine, explainable gaps to surface instead of
+  either near-zero or near-total coverage.
 
 To enable VirusTotal enrichment, set `VT_API_KEY` (free tier works — the client
 auto-throttles to 4 requests/min and prioritizes hashes > URLs > domains > public IPs):
@@ -37,6 +48,26 @@ auto-throttles to 4 requests/min and prioritizes hashes > URLs > domains > publi
 $env:VT_API_KEY = "your-key"   # PowerShell
 npm run enrich -- path\to\alert.txt
 ```
+
+## Web UI
+
+The same enrichment and coverage logic is also available as a small React
+dashboard on top of a JSON API:
+
+```bash
+npm run dev:web     # starts the API (:3001) and the Vite dev server (:5173) together
+```
+
+Open the printed `localhost` URL for:
+- **Dashboard** — coverage % and an ATT&CK heatmap by tactic, plus techniques
+  observed in real alerts.
+- **Enrich** — paste alert text in place of `npm run enrich --`.
+- **Observations** — the full history written by every enrichment run.
+
+`apps/api` is a thin Express layer over `packages/attack-core` and
+`apps/enrichment` — it calls the exact same functions the CLI does
+(`runEnrichment`, `getCoverageData`), so the two never disagree. Run
+`npm run api` / `npm run web` separately if you'd rather not use `concurrently`.
 
 ## How it works
 
@@ -95,7 +126,6 @@ your observations say alerts actually land — the coverage report tells you whe
 
 - [ ] Webhook intake (receive MDR alerts directly instead of file input)
 - [ ] Sandbox detonation step (Hybrid Analysis / Joe Sandbox API)
-- [ ] Web UI sharing the coverage mapper's dashboard
 - [ ] Falcon / InsightIDR API pullers writing straight into `detections`
 - [ ] Navigator layer export (observations overlaid on coverage)
 
@@ -104,7 +134,9 @@ your observations say alerts actually land — the coverage report tells you whe
 ```
 attack-soc-suite/
 ├── packages/attack-core/     # schema, db helpers, ATT&CK sync, importer, coverage report
-├── apps/enrichment/          # IOC extraction, VT client, inference, checks KB, CLI
+├── apps/enrichment/          # IOC extraction, VT client, inference, checks KB, CLI + runEnrichment()
+├── apps/api/                 # Express JSON API wrapping attack-core + enrichment
+├── apps/web/                 # Vite + React dashboard (Dashboard / Enrich / Observations)
 ├── samples/                  # example alerts + rule export for a demo run
 └── data/                     # SQLite database (created on first run, gitignored)
 ```

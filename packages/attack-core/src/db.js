@@ -59,6 +59,24 @@ export function getChecks(techniqueId) {
   return { rows: [], level: 'none' };
 }
 
+/** All non-deprecated techniques with their live coverage status (heatmap source). */
+export function listTechniquesWithCoverage() {
+  return getDb().prepare('SELECT * FROM technique_coverage ORDER BY id').all();
+}
+
+/** Most recent observations, newest first. */
+export function listObservations({ limit = 100 } = {}) {
+  return getDb()
+    .prepare(
+      `SELECT o.id, o.technique_id, t.name, o.alert_ref, o.source, o.observed_at, o.was_covered
+       FROM observations o
+       LEFT JOIN techniques t ON t.id = o.technique_id
+       ORDER BY o.observed_at DESC, o.id DESC
+       LIMIT ?`
+    )
+    .all(limit);
+}
+
 /** Record that a technique was seen in a real alert, snapshotting coverage. */
 export function recordObservation({ techniqueId, alertRef, source }) {
   getDb()

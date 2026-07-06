@@ -1,7 +1,8 @@
 import { pathToFileURL } from 'node:url';
 import { getDb } from './db.js';
 
-export function coverageReport() {
+/** Coverage totals plus per-technique hit counts observed in real alerts. */
+export function getCoverageData() {
   const db = getDb();
 
   const totals = db.prepare(
@@ -17,6 +18,12 @@ export function coverageReport() {
      GROUP BY o.technique_id
      ORDER BY uncovered_hits DESC, hits DESC`
   ).all();
+
+  return { totals, observed };
+}
+
+export function coverageReport() {
+  const { totals, observed } = getCoverageData();
 
   console.log(`\nDetection coverage: ${totals.covered ?? 0}/${totals.total} techniques\n`);
 

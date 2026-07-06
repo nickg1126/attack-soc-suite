@@ -12,9 +12,15 @@
     "seed": "node apps/enrichment/src/checks-seed.js",
     "import": "node packages/attack-core/src/import-detections.js",
     "enrich": "node apps/enrichment/src/cli.js",
-    "coverage": "node packages/attack-core/src/coverage-report.js"
+    "coverage": "node packages/attack-core/src/coverage-report.js",
+    "api": "node apps/api/src/server.js",
+    "web": "npm run dev -w apps/web",
+    "dev:web": "concurrently -n api,web -c blue,green \"npm run api\" \"npm run web\""
   },
   "dependencies": {},
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
   "engines": {
     "node": ">=22.5"
   }

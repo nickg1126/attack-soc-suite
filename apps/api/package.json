@@ -1,0 +1,12 @@
+{
+  "name": "@suite/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "dependencies": {
+    "@suite/attack-core": "*",
+    "@suite/enrichment": "*",
+    "express": "^4.19.2"
+  }
+}
